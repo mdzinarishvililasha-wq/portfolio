@@ -1,14 +1,19 @@
 import React, { useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { NAV_LINKS } from '../data/portfolioData';
 
 /**
- * Mobile Navigation Drawer & Backdrop Overlay Component
+ * Mobile Navigation Drawer & Backdrop Overlay Component with React Router support
  * @param {Object} props
  * @param {boolean} props.isOpen - Whether the drawer is visible
  * @param {Function} props.onClose - Callback to close drawer
  * @param {string} props.activeSection - Currently active section ID
  */
 export default function MobileDrawer({ isOpen, onClose, activeSection = 'hero' }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHomePage = location.pathname === '/';
+
   // Prevent background scrolling when drawer is open and handle Escape key
   useEffect(() => {
     if (isOpen) {
@@ -29,6 +34,20 @@ export default function MobileDrawer({ isOpen, onClose, activeSection = 'hero' }
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
+
+  const handleSectionClick = (e, sectionId) => {
+    onClose();
+    if (!isHomePage) {
+      e.preventDefault();
+      navigate(`/#${sectionId}`);
+      setTimeout(() => {
+        const target = document.getElementById(sectionId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 150);
+    }
+  };
 
   return (
     <>
@@ -66,19 +85,45 @@ export default function MobileDrawer({ isOpen, onClose, activeSection = 'hero' }
 
           {/* Drawer Links */}
           <nav className="drawer-nav">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.id}
-                className={`drawer-link mobile-nav-link ${activeSection === link.id ? 'active' : ''}`.trim()}
-                href={`#${link.id}`}
-                onClick={onClose}
-              >
-                <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>
-                  {link.icon}
-                </span>
-                <span>{link.label}</span>
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              if (link.isRoute) {
+                const isActive = location.pathname === link.path;
+                return (
+                  <Link
+                    key={link.id}
+                    to={link.path}
+                    className={`drawer-link mobile-nav-link ${isActive ? 'active' : ''}`.trim()}
+                    onClick={onClose}
+                  >
+                    <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>
+                      {link.icon}
+                    </span>
+                    <span>{link.label}</span>
+                    {link.badge && (
+                      <span className="nav-tag-badge" style={{ marginLeft: 'auto' }}>
+                        {link.badge}
+                      </span>
+                    )}
+                  </Link>
+                );
+              }
+
+              // Homepage Section link
+              const isActive = isHomePage && activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  className={`drawer-link mobile-nav-link ${isActive ? 'active' : ''}`.trim()}
+                  href={`#${link.id}`}
+                  onClick={(e) => handleSectionClick(e, link.id)}
+                >
+                  <span className="material-symbols-outlined" style={{ fontSize: '20px' }}>
+                    {link.icon}
+                  </span>
+                  <span>{link.label}</span>
+                </a>
+              );
+            })}
           </nav>
         </div>
 
@@ -87,7 +132,7 @@ export default function MobileDrawer({ isOpen, onClose, activeSection = 'hero' }
           <a
             className="btn btn-primary btn-block mobile-nav-link"
             href="#contact"
-            onClick={onClose}
+            onClick={(e) => handleSectionClick(e, 'contact')}
           >
             <span>დამიკავშირდით</span>
             <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>
@@ -103,4 +148,3 @@ export default function MobileDrawer({ isOpen, onClose, activeSection = 'hero' }
     </>
   );
 }
-

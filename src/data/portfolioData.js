@@ -1,11 +1,17 @@
+export const PAGE_LINKS = [
+  { path: '/', label: 'მთავარი', icon: 'home' },
+  { path: '/users', label: 'მომხმარებლები', icon: 'group', badge: 'REST API' }
+];
+
 export const NAV_LINKS = [
-  { id: 'hero', label: 'მთავარი', icon: 'home' },
-  { id: 'about', label: 'ჩემ შესახებ', icon: 'person' },
-  { id: 'skills', label: 'უნარები', icon: 'code' },
-  { id: 'projects', label: 'პროექტები', icon: 'precision_manufacturing' },
-  { id: 'education', label: 'განათლება', icon: 'school' },
-  { id: 'goals', label: 'მიზნები', icon: 'flag' },
-  { id: 'contact', label: 'კონტაქტი', icon: 'alternate_email' }
+  { id: 'hero', label: 'მთავარი', icon: 'home', isHomeSection: true },
+  { id: 'about', label: 'ჩემ შესახებ', icon: 'person', isHomeSection: true },
+  { id: 'skills', label: 'უნარები', icon: 'code', isHomeSection: true },
+  { id: 'projects', label: 'პროექტები', icon: 'precision_manufacturing', isHomeSection: true },
+  { id: 'education', label: 'განათლება', icon: 'school', isHomeSection: true },
+  { id: 'goals', label: 'მიზნები', icon: 'flag', isHomeSection: true },
+  { id: 'contact', label: 'კონტაქტი', icon: 'alternate_email', isHomeSection: true },
+  { id: 'users-page', path: '/users', label: 'მომხმარებლები', icon: 'group', badge: 'API', isRoute: true }
 ];
 
 export const HERO_METRICS = [
@@ -65,7 +71,7 @@ export const SKILL_CARDS = [
     statusBadge: 'შესწავლაშია',
     title: 'Front-End საფუძვლები',
     description: 'სტრუქტურისა და დიზაინის შექმნა, სემანტიკური მარკირება და ინტერაქტიულობა.',
-    tags: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Responsive Design', 'Flexbox & Grid'],
+    tags: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'React & Router', 'Responsive Design', 'Flexbox & Grid'],
     progressLabel: 'პროგრესი',
     progressValue: 'საბაზისო & პრაქტიკა'
   },
@@ -75,7 +81,7 @@ export const SKILL_CARDS = [
     statusBadge: 'შესწავლაშია',
     title: 'Back-End & ხელსაწყოები',
     description: 'სერვერული ლოგიკის გაცნობა, ვერსიათა კონტროლი და დეველოპერის გარემო.',
-    tags: ['Node.js (საფუძვლები)', 'Git & GitHub', 'VS Code', 'CLI / Terminal', 'REST API კონცეფცია'],
+    tags: ['Node.js (საფუძვლები)', 'REST API', 'Git & GitHub', 'VS Code', 'CLI / Terminal'],
     progressLabel: 'პროგრესი',
     progressValue: 'საწყისი ეტაპი'
   },
@@ -143,7 +149,7 @@ export const EDUCATION_ITEMS = [
     period: 'მიმდინარე • უწყვეტი',
     badge: 'თვითგანვითარება',
     title: 'Full-Stack Development (თვითსწავლება & ონლაინ რესურსები)',
-    description: 'თანამედროვე ვებ-დეველოპმენტის სტანდარტების ათვისება: JavaScript, Node.js საფუძვლები, დოკუმენტაციების კითხვა და დამოუკიდებელი პრაქტიკული ამოცანების გადაჭრა.'
+    description: 'თანამედროვე ვებ-დეველოპმენტის სტანდარტების ათვისება: JavaScript, React, React Router, Node.js საფუძვლები, დოკუმენტაციების კითხვა და დამოუკიდებელი პრაქტიკული ამოცანების გადაჭრა.'
   }
 ];
 
@@ -178,4 +184,3 @@ export const CONTACT_INFO = {
   email: 'mdzinarishvililasha@gmail.com',
   location: 'თბილისი, საქართველო'
 };
-
